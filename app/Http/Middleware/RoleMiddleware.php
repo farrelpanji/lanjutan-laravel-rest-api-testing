@@ -10,8 +10,14 @@ class RoleMiddleware
 {
     public function handle(Request $request, Closure $next, string ...$roles): Response
     {
-        if (! $request->user() || ! in_array($request->user()->role, $roles, true)) {
-            abort(403, 'Anda tidak memiliki hak akses untuk halaman ini.');
+        $user = $request->user();
+
+        if (! $user) {
+            return response()->json(['message' => 'Unauthenticated.'], 401);
+        }
+
+        if (! empty($roles) && ! in_array($user->role, $roles, true)) {
+            return response()->json(['message' => 'Forbidden.'], 403);
         }
 
         return $next($request);
