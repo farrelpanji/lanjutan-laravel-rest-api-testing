@@ -7,7 +7,7 @@ use App\Models\ShippingService;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Str;
 
-class MasterDataSeeder extends Seeder
+class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
