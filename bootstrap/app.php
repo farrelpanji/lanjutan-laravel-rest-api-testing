@@ -19,8 +19,4 @@ $app->singleton(
     App\Exceptions\Handler::class
 );
 
-->withMiddleware(function (Middleware $middleware) {
-    $middleware->trustProxies(at: '*');
-});
-
 return $app;
